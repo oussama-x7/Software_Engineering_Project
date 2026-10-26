@@ -54,7 +54,7 @@ For people who share task lists with family or colleagues, often on weak mobile 
 | Role | Decision |
 |---|---|
 | Product Owner | **Ms. Haddad** |
-| Scrum Master | [Name] (coaches the team and removes impediments; assigns no tasks) |
+| Scrum Master | MARwA (coaches the team and removes impediments; assigns no tasks) |
 | Developers | The six team members; they own the Sprint Backlog |
 
 **Product Owner choice.**
