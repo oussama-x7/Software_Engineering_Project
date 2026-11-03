@@ -1,9 +1,10 @@
 # DZ-Recruit — Customizable Multi-Company Recruitment Portal for Algeria
 
-> **Working title:** `DZ-Recruit` *(placeholder, replace with the final project name)*
+> **Working title:** `DZ-Recruit`
 > **Module:** Social Engineering — University Software Engineering Project
 > **Document type:** Technical README / project documentation
-> **Version of this document:** 0.1.0 (draft)
+> **Client / Product owner:** Mohammed Mouzaoui — Owner of MakeAcademy (formerly KhadMoney) · [LinkedIn](https://www.linkedin.com/in/mohammed-mouzaoui/)
+> **Version of this document:** 0.1.1 (draft)
 
 ---
 
@@ -2887,7 +2888,7 @@ flowchart LR
 ## 28. Main Business Rules
 
 > **Classification:** 
-> **[CONFIRMED]** = stated in the project description. 
+> **[CONFIRMED]** = stated in the project description provided by the client (Mohammed Mouzaoui, MakeAcademy). 
 > **[ASSUMED]** = reasonable assumption by the documentation author; must be validated by the team/supervisor (also listed in [Section 38](#38-assumptions--open-questions)). 
 > **[VERIFY]** = depends on Algerian legal/administrative facts that must be verified.
 
@@ -3489,7 +3490,7 @@ Licensed under the [LICENSE NAME]. See the LICENSE file for details.
 
 ## 38. Assumptions & Open Questions
 
-> Where requirements were ambiguous, this README did **not silently decide**. The items below should be resolved with the supervisor/team and then reflected in the documentation.
+> Where requirements were ambiguous, this README did **not silently decide**. The items below should be resolved with the supervisor/team **and validated with the client (Mohammed Mouzaoui, MakeAcademy)**, then reflected in the documentation.
 
 ### 38.1 Assumptions made in this document
 
@@ -3552,7 +3553,7 @@ Licensed under the [LICENSE NAME]. See the LICENSE file for details.
 
 26. Required **deliverables** for the Social Engineering module (report, diagrams, demo, presentation) and any mandated notation (UML tools, etc.).
 27. Team size, roles, and timeline (to calibrate the [Roadmap](#36-roadmap)).
-28. Is there a **client/stakeholder** (e.g., a real company or HR professional) for requirements validation and testing?
+28. ~~Is there a **client/stakeholder** (e.g., a real company or HR professional) for requirements validation and testing?~~ **Resolved:** Yes — the requirements were provided by **Mohammed Mouzaoui, owner of MakeAcademy (formerly KhadMoney)**, who acts as client / product owner. All `[ASSUMED]` items and open questions above should be validated with him.
 
 ---
 
@@ -3569,6 +3570,7 @@ Licensed under the [LICENSE NAME]. See the LICENSE file for details.
 | **Repository** | `[REPOSITORY_URL]` |
 | **Team** | `[MEMBER NAMES AND ROLES]` |
 | **Supervisor** | `[SUPERVISOR NAME]` |
+| **Client / Product owner** | Mohammed Mouzaoui — Owner of MakeAcademy (formerly KhadMoney) |
 | **Academic year / module** | `[YEAR] — Social Engineering` |
 
 ### 39.1 Completed features (✅ Implemented)
@@ -3611,5 +3613,5 @@ Platform: multi-tenant isolation, RBAC, localization (ar/fr/en), file storage, n
 ---
 
 <p align="center">
-  <sub>DZ-Recruit — Customizable multi-company recruitment platform for Algeria · University project, module "Social Engineering" · Documentation version 0.1.0</sub>
+  <sub>DZ-Recruit — Customizable multi-company recruitment platform for Algeria · University project, module "Social Engineering" · Documentation version 0.1.1</sub>
 </p>
