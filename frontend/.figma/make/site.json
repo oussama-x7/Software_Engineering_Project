@@ -1,0 +1,10 @@
+{
+  "description": "A recruitment platform for Algeria where candidates discover jobs and track applications, while verified companies publish branded career portals and manage hiring.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

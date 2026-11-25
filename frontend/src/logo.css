@@ -1,0 +1,37 @@
+.logo .logo-mark {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 110, 79, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(11, 110, 79, 0.14);
+  color: inherit;
+}
+
+.logo.light .logo-mark {
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+}
+
+.logo-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-field {
+  fill: #087a4b;
+}
+
+.logo-letter {
+  fill: #fff;
+}
+
+.logo-accent {
+  fill: #d71920;
+}
+
+.logo b {
+  letter-spacing: -0.03em;
+}
