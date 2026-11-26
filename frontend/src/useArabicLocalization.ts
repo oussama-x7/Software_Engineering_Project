@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 
-import { translateArabic, type Language } from "./i18n"
+import { translateArabic, translateEnglish, type Language } from "./i18n"
 
 type TranslationRecord = {
   source: string
@@ -36,7 +36,11 @@ export function useArabicLocalization(language: Language) {
       }
 
       const translated =
-        language === "ar" ? translateArabic(record.source) : record.source
+        language === "ar"
+          ? translateArabic(record.source)
+          : language === "en"
+            ? translateEnglish(record.source)
+            : record.source
 
       if (current !== translated) node.nodeValue = translated
 
@@ -66,7 +70,11 @@ export function useArabicLocalization(language: Language) {
       }
 
       const translated =
-        language === "ar" ? translateArabic(record.source) : record.source
+        language === "ar"
+          ? translateArabic(record.source)
+          : language === "en"
+            ? translateEnglish(record.source)
+            : record.source
 
       if (current !== translated) element.setAttribute(name, translated)
       if (
