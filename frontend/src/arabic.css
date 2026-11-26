@@ -1,0 +1,125 @@
+.language-toggle {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.prototype-nav .prototype-language {
+  border-color: #fff;
+  background: #fff;
+  color: var(--green);
+}
+
+html[lang='ar'] body,
+html[lang='ar'] button,
+html[lang='ar'] input,
+html[lang='ar'] select,
+html[lang='ar'] textarea {
+  font-family: 'Noto Sans Arabic', Inter, Arial, sans-serif;
+}
+
+html[lang='ar'] #root {
+  direction: rtl;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2 {
+  font-family: 'Noto Sans Arabic', Inter, Arial, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[lang='ar'] .company-card,
+html[lang='ar'] .table-row,
+html[lang='ar'] .candidate-card,
+html[lang='ar'] .sidebar nav button,
+html[lang='ar'] .side-help {
+  text-align: right;
+}
+
+html[lang='ar'] .filters {
+  padding-right: 0;
+  padding-left: 26px;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[lang='ar'] .sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[lang='ar'] .drawer {
+  right: auto;
+  left: 0;
+  box-shadow: 20px 0 50px rgba(0, 0, 0, .13);
+}
+
+html[lang='ar'] .close {
+  right: auto;
+  left: 20px;
+}
+
+html[lang='ar'] .apply-top {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+html[lang='ar'] .verified-banner button {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+html[lang='ar'] .trust-strip p {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+html[lang='ar'] .portal-title {
+  right: 7vw;
+  left: auto;
+  text-align: right;
+}
+
+html[lang='ar'] .hero-art:before {
+  right: auto;
+  left: -70px;
+}
+
+html[lang='ar'] .floating-card {
+  right: -52px;
+  left: auto;
+}
+
+html[lang='ar'] .results .job-card.compact .job-top .bookmark {
+  right: auto;
+  left: 18px;
+}
+
+html[lang='ar'] .results .job-card.compact .job-bottom {
+  padding-right: 0;
+  padding-left: 60px;
+}
+
+html[lang='ar'] .icon-arrow {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  html[lang='ar'] .filters {
+    padding: 20px;
+    border: 0;
+  }
+
+  html[lang='ar'] .portal-title {
+    right: 20px;
+  }
+
+  html[lang='ar'] .floating-card {
+    right: 10px;
+  }
+}

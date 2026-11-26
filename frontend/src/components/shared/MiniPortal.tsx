@@ -1,0 +1,7 @@
+import { jobs, brandData } from '../../data/mockData'
+import type { Brand } from '../../types'
+
+export function MiniPortal({brand='atlas',mobile=false,onApply}:{brand?:Brand;mobile?:boolean;onApply?:()=>void}) {
+  const b=brandData[brand]
+  return <div className={`white-portal ${brand} ${mobile?'mobile-portal':''}`}><header><b>{b.logo}</b><nav>{brand==='atlas'?<>Studio <span>Culture</span> Jobs</>:brand==='tassili'?<>Notre histoire <span>Nos marques</span> Rejoignez-nous</>:<>La banque <span>Nos engagements</span> Carrières</>}</nav><button>{brand==='bank'?'ESPACE CANDIDAT':'Voir les postes'}</button></header><section className="brand-hero"><img src={b.image} alt=""/><div><small>{brand==='atlas'?'CAREERS @ ATLAS':brand==='tassili'?'FAITES PARTIE DE LA RECETTE':'CARRIÈRES'}</small><h1>{b.tag}</h1><p>{b.copy}</p><button onClick={onApply}>{b.cta} →</button></div></section><section className="brand-jobs"><small>OPPORTUNITÉS</small><h2>{brand==='atlas'?'Build what matters.':brand==='tassili'?'Un métier à votre goût.':'Rejoignez notre institution'}</h2>{jobs.slice(0,3).map((j,i)=><article key={j.title}><div><span>{['PRODUIT','OPÉRATIONS','FINANCE'][i]}</span><h3>{brand==='tassili'&&i===0?'Responsable qualité':brand==='bank'&&i===0?'Chargé de clientèle':j.title}</h3><p>{i===1?'Oran':'Alger'} · {j.type}</p></div><button onClick={onApply}>{brand==='tassili'?'Je postule':'Voir le poste'} →</button></article>)}</section><footer><b>{b.logo}</b><div>À propos · Contact · LinkedIn</div><small>Propulsé par Hirina</small></footer></div>
+}

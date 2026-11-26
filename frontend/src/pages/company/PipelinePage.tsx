@@ -1,0 +1,10 @@
+import { useState } from 'react'
+import { Icon } from '../../components/ui/Icon'
+import { Logo } from '../../components/ui/Logo'
+import { pipelineStages } from '../../data/mockData'
+import type { ScreenKey } from '../../types'
+
+export function Pipeline({go}:{go:(v:ScreenKey)=>void}) {
+  const [selected,setSelected]=useState(false)
+  return <div className="pipeline-page"><div className="pipe-top"><Logo/><div><h1>Pipeline · Développeur Full-Stack</h1><p>48 candidats · Mis à jour à l’instant</p></div><button className="secondary" onClick={()=>go('company')}>← Tableau de bord</button><button className="btn">+ Ajouter un candidat</button></div><div className="kanban">{pipelineStages.map((stage,i)=><section className="kan-col" key={stage.name}><header><b>{stage.name}</b><span>{stage.candidates.length}</span></header>{stage.candidates.map((n,j)=><button className="candidate-card" onClick={()=>setSelected(true)} key={n}><div className="person"><div className="avatar">{n.split(' ').map(x=>x[0]).join('')}</div><div><b>{n}</b><small>Développeur Full-Stack</small></div></div><div className="rating">{'★'.repeat(Math.max(3,5-j))}<span>{i===0?'Nouveau':'Il y a 2 j'}</span></div></button>)}</section>)}</div>{selected&&<div className="drawer"><button className="close" onClick={()=>setSelected(false)}>×</button><div className="profile"><div className="avatar large">NB</div><h2>Nadia Benali</h2><p>Développeuse Full-Stack · Alger</p><div className="verified">★★★★★ 4.8</div></div><div className="drawer-section"><span className="kicker">PROFIL</span><p>5 ans d’expérience en React, TypeScript et Node.js. Disponible sous 30 jours.</p><div className="skill-list"><span>React</span><span>Node.js</span><span>Figma</span></div></div><div className="cv-preview"><b>CV_Nadia_Benali.pdf</b><span>Voir le CV ↗</span></div><label className="notes">Notes internes<textarea placeholder="Ajouter une note à l’équipe…"/></label><button className="btn wide">Planifier un entretien</button><select className="wide"><option>Présélectionné</option><option>Entretien</option><option>Accepté</option></select></div>}</div>
+}

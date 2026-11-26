@@ -1,0 +1,1 @@
+export function AuthField({label,placeholder,type='text'}:{label:string;placeholder:string;type?:string}){return <label className="auth-field">{label}<input type={type} placeholder={placeholder}/></label>}
