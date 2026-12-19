@@ -11,6 +11,8 @@ export interface CompanyBrand {
   image: string
 }
 export interface Job {
+  id?: string
+  logoUrl?: string | null
   title: string
   company: string
   place: string
@@ -20,6 +22,7 @@ export interface Job {
   mark: string
 }
 export interface CandidateApplication extends Job {
+  statusCode?: string
   status: string
   updated: string
 }

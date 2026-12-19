@@ -9,6 +9,7 @@ import { Admin } from '../pages/admin/AdminDashboardPage'
 import { AuthSuite } from '../pages/auth/AuthPage'
 import { Candidate } from '../pages/candidate/CandidateDashboardPage'
 import { Company } from '../pages/company/CompanyDashboardPage'
+import { CompanyJobs } from '../pages/company/CompanyJobsPage'
 import { Pipeline } from '../pages/company/PipelinePage'
 import { PortalProof } from '../pages/company/PortalPreviewPage'
 import { ImportWizard } from '../pages/company/PortalSetupPage'
@@ -78,6 +79,7 @@ function RouteTree() {
         <Route element={<ProtectedRoute role="company" />}>
           <Route path="company-admin" element={<CompanyLayout />}>
             <Route index element={<CompanyRoute />} />
+            <Route path="jobs" element={<CompanyJobs />} />
           </Route>
           <Route path="company-admin/pipeline" element={<PipelineRoute />} />
           <Route path="company-admin/portal/setup" element={<PortalSetupRoute />} />
