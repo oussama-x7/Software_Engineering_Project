@@ -69,6 +69,7 @@ function RouteTree() {
           <Route path="company/:slug" element={<CompanyPageRoute />} />
           <Route path="login" element={<AuthRoute mode="login" />} />
           <Route path="register" element={<AuthRoute mode="signup" />} />
+          <Route path="reset-password" element={<AuthSuite initialMode="login" initialRole="choice" />} />
         </Route>
         <Route element={<ProtectedRoute role="candidate" />}>
           <Route path="candidate" element={<CandidateLayout />}>

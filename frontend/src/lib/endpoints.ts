@@ -34,6 +34,8 @@ export const jobsApi = {
 
 export const authApi = {
   login: (email: string, password: string) => api<SessionPayload>('/auth/login', { method: 'POST', body: { email, password } }),
+  forgotPassword: (email: string) => api<{ message: string }>('/auth/forgot-password', { method: 'POST', body: { email }, auth: false }),
+  resetPassword: (tokenHash: string, password: string) => api('/auth/reset-password', { method: 'POST', body: { tokenHash, password }, auth: false }),
   logout: () => api('/auth/logout', { method: 'POST' }),
   me: () => api<SessionUser>('/auth/me'),
   register: (b: { email: string; password: string; firstName: string; lastName: string; phone?: string; preferredLanguage?: string }) =>

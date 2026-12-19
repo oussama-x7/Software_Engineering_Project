@@ -28,6 +28,10 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode)
   const [step, setStep] = useState(1)
   const [emailSent, setEmailSent] = useState(false)
+  const [passwordResetView, setPasswordResetView] = useState<'request' | 'sent' | null>(null)
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [passwordResetComplete, setPasswordResetComplete] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [f, setF] = useState({
@@ -35,6 +39,8 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
     legalName: '', industryId: '', sizeRange: '51-200', website: '',
   })
   const [docs, setDocs] = useState<{ rc?: File; nif?: File }>({})
+  const isResetPasswordPage = location.pathname === '/reset-password'
+  const resetTokenHash = new URLSearchParams(location.search).get('token_hash')
   const from = (location.state as { from?: { pathname: string; search?: string } } | null)?.from
   const target = from ? `${from.pathname}${from.search ?? ''}` : undefined
 
@@ -44,8 +50,8 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
   // Visiting /login while already signed in goes straight to the user's space.
   const redirected = useRef(false)
   useEffect(() => {
-    if (!loading && user && !redirected.current) { redirected.current = true; navigate(target ?? homeOf(user.role), { replace: true }) }
-  }, [loading, user, navigate, target])
+    if (!loading && user && !isResetPasswordPage && !redirected.current) { redirected.current = true; navigate(target ?? homeOf(user.role), { replace: true }) }
+  }, [loading, user, navigate, target, isResetPasswordPage])
 
   const text = (k: 'email' | 'password' | 'fullName' | 'phone' | 'legalName' | 'website') => ({
     value: f[k], onChange: (e: ChangeEvent<HTMLInputElement>) => setF((s) => ({ ...s, [k]: e.target.value })),
@@ -53,7 +59,7 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
   const pick = (k: 'wilayaId' | 'industryId' | 'sizeRange') => ({
     value: f[k], onChange: (e: ChangeEvent<HTMLSelectElement>) => setF((s) => ({ ...s, [k]: e.target.value })),
   })
-  const reset = (next: Role) => { setRole(next); setStep(1); setError(null); setEmailSent(false) }
+  const reset = (next: Role) => { setRole(next); setStep(1); setError(null); setEmailSent(false); setPasswordResetView(null) }
 
   /** Runs an async action with a shared busy/error state. */
   const run = async (action: () => Promise<void>) => {
@@ -66,6 +72,21 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
   const candidateLogin = () => run(async () => {
     const u = await login(f.email.trim(), f.password)
     navigate(target ?? homeOf(u.role))
+  })
+
+  const requestPasswordReset = () => run(async () => {
+    const email = f.email.trim().toLowerCase()
+    if (!email) return void fail({ fr: 'Saisissez votre adresse e-mail.', en: 'Enter your email address.', ar: 'أدخل عنوان بريدك الإلكتروني.' })
+    await authApi.forgotPassword(email)
+    setPasswordResetView('sent')
+  })
+
+  const updatePassword = () => run(async () => {
+    if (!resetTokenHash) return void fail({ fr: 'Ce lien de réinitialisation est invalide ou expiré.', en: 'This password reset link is invalid or expired.', ar: 'رابط إعادة تعيين كلمة المرور غير صالح أو منتهي الصلاحية.' })
+    if (newPassword.length < 8 || newPassword.length > 128) return void fail({ fr: 'Le mot de passe doit contenir entre 8 et 128 caractères.', en: 'Password must be between 8 and 128 characters.', ar: 'يجب أن تتراوح كلمة المرور بين 8 و128 حرفًا.' })
+    if (newPassword !== confirmPassword) return void fail({ fr: 'Les mots de passe ne correspondent pas.', en: 'The passwords do not match.', ar: 'كلمتا المرور غير متطابقتين.' })
+    await authApi.resetPassword(resetTokenHash, newPassword)
+    setPasswordResetComplete(true)
   })
 
   const candidateSignup = () => run(async () => {
@@ -133,7 +154,38 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
 
   return <div className={`auth-page ${role === 'admin' ? 'admin-auth' : ''}`}><div className="auth-brand"><Logo light/><div><span className="kicker">{role === 'admin' ? 'SÉCURITÉ HIRINA' : 'UN COMPTE. TOUTES VOS OPPORTUNITÉS.'}</span><h1>{role === 'admin' ? 'Accès protégé.' : 'Votre carrière commence ici.'}</h1><p>{role === 'admin' ? 'Accès strictement réservé au personnel autorisé. Toutes les connexions sont auditées.' : 'Postulez auprès des meilleures entreprises d’Algérie et suivez tout depuis un seul espace.'}</p></div><small>FR · AR · EN</small></div>
     <main className="auth-main">
-
+      {isResetPasswordPage ? <section className="auth-box">
+        <button className="auth-back" onClick={() => navigate('/login')}>{t({ fr: '← Retour à la connexion', en: '← Back to sign in', ar: '← العودة إلى تسجيل الدخول' })}</button>
+        <span className="kicker">{t({ fr: 'SÉCURITÉ DU COMPTE', en: 'ACCOUNT SECURITY', ar: 'أمان الحساب' })}</span>
+        <h2>{passwordResetComplete ? t({ fr: 'Mot de passe mis à jour', en: 'Password updated', ar: 'تم تحديث كلمة المرور' }) : t({ fr: 'Réinitialiser le mot de passe', en: 'Reset your password', ar: 'إعادة تعيين كلمة المرور' })}</h2>
+        {passwordResetComplete
+          ? <><p>{t({ fr: 'Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter.', en: 'Your password has been changed. You can now sign in.', ar: 'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.' })}</p><button className="btn wide" onClick={() => navigate('/login', { replace: true })}>{t({ fr: 'Se connecter', en: 'Sign in', ar: 'تسجيل الدخول' })}</button></>
+          : !resetTokenHash
+            ? <><p className="form-error">{t({ fr: 'Ce lien de réinitialisation est invalide ou expiré. Demandez un nouveau lien depuis la page de connexion.', en: 'This password reset link is invalid or expired. Request a new link from the sign-in page.', ar: 'رابط إعادة تعيين كلمة المرور غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا من صفحة تسجيل الدخول.' })}</p><button className="btn wide" onClick={() => navigate('/login', { replace: true })}>{t({ fr: 'Retour à la connexion', en: 'Back to sign in', ar: 'العودة إلى تسجيل الدخول' })}</button></>
+            : <>
+              <p>{t({ fr: 'Choisissez un nouveau mot de passe (8 caractères minimum).', en: 'Choose a new password (at least 8 characters).', ar: 'اختر كلمة مرور جديدة (8 أحرف على الأقل).' })}</p>
+              <AuthField label={t({ fr: 'Nouveau mot de passe', en: 'New password', ar: 'كلمة المرور الجديدة' })} placeholder="••••••••" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+              <AuthField label={t({ fr: 'Confirmer le nouveau mot de passe', en: 'Confirm new password', ar: 'تأكيد كلمة المرور الجديدة' })} placeholder="••••••••" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+              {errorBox}
+              <button className="btn wide" disabled={busy} onClick={updatePassword}>{busy ? '…' : t({ fr: 'Réinitialiser', en: 'Reset password', ar: 'إعادة تعيين كلمة المرور' })}</button>
+            </>}
+      </section>
+      : passwordResetView === 'request' ? <section className="auth-box">
+        <button className="auth-back" onClick={() => { setPasswordResetView(null); setError(null) }}>{t({ fr: '← Retour à la connexion', en: '← Back to sign in', ar: '← العودة إلى تسجيل الدخول' })}</button>
+        <span className="kicker">{t({ fr: 'RÉCUPÉRATION DU COMPTE', en: 'ACCOUNT RECOVERY', ar: 'استعادة الحساب' })}</span>
+        <h2>{t({ fr: 'Mot de passe oublié ?', en: 'Forgot password?', ar: 'هل نسيت كلمة المرور؟' })}</h2>
+        <p>{t({ fr: 'Saisissez l’adresse e-mail associée à votre compte. Si un compte existe, nous enverrons un lien de réinitialisation.', en: 'Enter the email address linked to your account. If an account exists, we’ll send a reset link.', ar: 'أدخل عنوان البريد الإلكتروني المرتبط بحسابك. إذا كان الحساب موجودًا، فسنرسل رابط إعادة التعيين.' })}</p>
+        <AuthField label={t({ fr: 'Adresse email', en: 'Email address', ar: 'البريد الإلكتروني' })} placeholder="nom@exemple.dz" type="email" autoComplete="email" {...text('email')} required />
+        {errorBox}
+        <button className="btn wide" disabled={busy} onClick={requestPasswordReset}>{busy ? '…' : t({ fr: 'Envoyer le lien', en: 'Send reset link', ar: 'إرسال رابط إعادة التعيين' })}</button>
+      </section>
+      : passwordResetView === 'sent' ? <section className="auth-box success-state">
+        <div className="success-icon">✓</div><span className="kicker">{t({ fr: 'VÉRIFIEZ VOTRE EMAIL', en: 'CHECK YOUR EMAIL', ar: 'تحقق من بريدك الإلكتروني' })}</span>
+        <h2>{t({ fr: 'Consultez votre boîte mail', en: 'Check your inbox', ar: 'تحقق من صندوق الوارد' })}</h2>
+        <p>{t({ fr: 'Si un compte existe pour', en: 'If an account exists for', ar: 'إذا كان هناك حساب مرتبط بـ' })} <b>{f.email}</b>, {t({ fr: 'vous recevrez un lien pour choisir un nouveau mot de passe.', en: 'you’ll receive a link to choose a new password.', ar: 'فستتلقى رابطًا لاختيار كلمة مرور جديدة.' })}</p>
+        <button className="btn wide" onClick={() => setPasswordResetView(null)}>{t({ fr: 'Retour à la connexion', en: 'Back to sign in', ar: 'العودة إلى تسجيل الدخول' })}</button>
+      </section>
+      : <>
       {role === 'choice' && <section className="auth-box choice"><span className="kicker">BIENVENUE</span><h2>Se connecter en tant que</h2><p>Choisissez l’espace qui vous correspond.</p>
         <button onClick={() => { reset('candidate'); setMode('login') }}><span className="choice-icon"><Icon name="user"/></span><div><b>Candidat</b><small>Rechercher, postuler et suivre mes candidatures</small></div><Icon name="arrow"/></button>
         <button onClick={() => { reset('company'); setMode('login') }}><span className="choice-icon gold"><Icon name="brief"/></span><div><b>Entreprise</b><small>Publier des offres et gérer mes recrutements</small></div><Icon name="arrow"/></button>
@@ -145,6 +197,7 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
         <AuthField label="Adresse email" placeholder="nadia.benali@email.dz" type="email" autoComplete="email" {...text('email')} />
         {mode === 'signup' && <div className="field-pair"><AuthField label="Téléphone" placeholder="0550 12 34 56" autoComplete="tel" {...text('phone')} /><label className="auth-field">Wilaya<select {...pick('wilayaId')}><option value="">—</option>{wilayas.data?.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</select></label></div>}
         <AuthField label="Mot de passe" placeholder="••••••••••" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} {...text('password')} />
+        {mode === 'login' && <button className="forgot" type="button" onClick={() => { setError(null); setPasswordResetView('request') }}>{t({ fr: 'Mot de passe oublié ?', en: 'Forgot password?', ar: 'هل نسيت كلمة المرور؟' })}</button>}
         {mode === 'signup' && <label className="check-line"><input type="checkbox" checked={f.terms} onChange={(e) => setF((s) => ({ ...s, terms: e.target.checked }))}/> J’accepte les conditions d’utilisation.</label>}
         {errorBox}
         <button className="btn wide" disabled={busy} onClick={mode === 'signup' ? candidateSignup : candidateLogin}>{busy ? '…' : mode === 'signup' ? 'Créer mon compte' : 'Se connecter'}</button>
@@ -156,6 +209,7 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
         ? <section className="auth-box"><button className="auth-back" onClick={() => reset('choice')}>← Retour</button><span className="kicker">ESPACE ENTREPRISE</span><h2>Ravi de vous revoir</h2><p>Connectez-vous pour gérer vos recrutements.</p>
             <AuthField label="Email professionnel" placeholder="karim@atlas-tech.dz" type="email" autoComplete="email" {...text('email')} />
             <AuthField label="Mot de passe" placeholder="••••••••••" type="password" autoComplete="current-password" {...text('password')} />
+            <button className="forgot" type="button" onClick={() => { setError(null); setPasswordResetView('request') }}>{t({ fr: 'Mot de passe oublié ?', en: 'Forgot password?', ar: 'هل نسيت كلمة المرور؟' })}</button>
             {errorBox}
             <button className="btn wide" disabled={busy} onClick={candidateLogin}>{busy ? '…' : 'Se connecter'}</button>
             <button className="company-link-auth" onClick={() => setMode('signup')}>Créer un espace entreprise</button></section>
@@ -176,5 +230,6 @@ export function AuthSuite({ initialMode = 'signup', initialRole = 'choice' }: { 
         <small>Après 5 tentatives incorrectes, votre compte sera temporairement verrouillé.</small></section>}
 
       <button className="hidden-admin" onClick={() => { reset('admin'); setMode('login') }}>Accès personnel</button>
+      </>}
     </main></div>
 }

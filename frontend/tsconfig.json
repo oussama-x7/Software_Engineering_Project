@@ -6,7 +6,6 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
-    "baseUrl": "./Software_Engineering_Project/frontned/@",
     "paths": {
       "@/*": ["./src/*"]
     },
